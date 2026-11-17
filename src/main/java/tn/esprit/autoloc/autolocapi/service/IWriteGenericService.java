@@ -1,9 +1,9 @@
 package tn.esprit.autoloc.autolocapi.service;
 
-import java.util.List;
 
-public interface IWriteGenericService<T, ID> {
+
+public interface IWriteGenericService<T, K> {
     T create(T entity);
-    T update(ID id, T entity);
-    void deleteById(ID id);
+    T update(K k, T entity);
+    void deleteById(K k);
 }

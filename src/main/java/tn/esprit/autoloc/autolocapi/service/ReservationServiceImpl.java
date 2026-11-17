@@ -14,7 +14,7 @@ public class ReservationServiceImpl extends GenericServiceImpl<Reservation, Long
 
     @Override
     public boolean check(Reservation r, boolean isNew) {
-        return r != null; // add your mandatory fields, e.g. && r.getVehicule() != null && r.getClient() != null
+        return r != null;
     }
 
     @Override

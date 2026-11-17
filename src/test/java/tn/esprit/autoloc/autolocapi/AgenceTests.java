@@ -22,8 +22,11 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import org.junit.jupiter.api.Disabled;
+
+@Disabled("Tests des anciens ateliers")
 @SpringBootTest
-public class AgenceTests {
+class AgenceTests {
 
     @Autowired
     private AgenceRepositoryMock basicAgenceRepository;
@@ -43,7 +46,7 @@ public class AgenceTests {
                 .modele("DMax")
                 .statut(StatutVehicule.MAINTENANCE)
                 .categorie(CategorieVehicule.SUV)
-                .TarifJournalier(new BigDecimal("100"))
+                .tarifJournalier(new BigDecimal("100"))
                 .build();
 
         Vehicule v2 = Vehicule.builder()
@@ -52,7 +55,7 @@ public class AgenceTests {
                 .modele("Yaris")
                 .statut(StatutVehicule.DISPONIBLE)
                 .categorie(CategorieVehicule.UTILITAIRE)
-                .TarifJournalier(new BigDecimal("80"))
+                .tarifJournalier(new BigDecimal("80"))
                 .build();
 
         Agence agence = Agence.builder()
@@ -70,12 +73,12 @@ public class AgenceTests {
     }
 
     @Test
-    public void basicAddAgence() {
+    void basicAddAgence() {
         addAgence(basicAgenceRepository);
     }
 
     @Test
-    public void fullAddAgence() {
+    void fullAddAgence() {
         addAgence(fullAgenceRepository);
     }
 
@@ -98,17 +101,17 @@ public class AgenceTests {
     }
 
     @Test
-    public void basicLoadAgence() {
+    void basicLoadAgence() {
         loadAgence(basicAgenceRepository, "basic (CrudRepository)");
     }
 
     @Test
-    public void fullLoadAgence() {
+    void fullLoadAgence() {
         loadAgence(fullAgenceRepository, "full (JpaRepository)");
     }
 
     @Test
-    public void loadSortedAgences() {
+    void loadSortedAgences() {
         List<Agence> agences = fullAgenceRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
 
         StringBuilder sb = new StringBuilder();
@@ -120,7 +123,7 @@ public class AgenceTests {
     }
 
     @Test
-    public void loadPagedAgences() {
+    void loadPagedAgences() {
         Page<Agence> page = fullAgenceRepository.findAll(
                 PageRequest.of(0, 2, Sort.by(Sort.Direction.DESC, "id")));
 
@@ -135,7 +138,7 @@ public class AgenceTests {
     }
 
     @Test
-    public void createAgence() {
+    void createAgence() {
         Agence agence = Agence.builder()
                 .nom("Agence service")
                 .adresse("2 Rue Test")

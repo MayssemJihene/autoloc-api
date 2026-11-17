@@ -34,7 +34,7 @@ public class Vehicule {
     private Integer kilometrage;
 
     @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal TarifJournalier;
+    private BigDecimal tarifJournalier;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)

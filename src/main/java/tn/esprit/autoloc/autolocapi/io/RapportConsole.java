@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.autolocapi.io;
 
 import tn.esprit.autoloc.autolocapi.domain.Agence;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class RapportConsole implements IRapport {
 
     private final IRapport delegate;
@@ -10,9 +12,8 @@ public class RapportConsole implements IRapport {
         this.delegate = delegate;
     }
 
-    @Override
     public String generer(Agence agence, double total) {
-        System.out.println(RapportTexte.entete(agence));
+        log.info(RapportTexte.entete(agence));
         return delegate.generer(agence, total);
     }
 }
