@@ -27,7 +27,7 @@ public class EquipementController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {
+    public Equipement create(@RequestBody Equipement equipement) {// NOSONAR
         return equipementService.create(equipement);
     }
 

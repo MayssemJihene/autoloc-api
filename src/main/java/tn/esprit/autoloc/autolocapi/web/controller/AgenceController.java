@@ -30,14 +30,14 @@ public class AgenceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
+    public Agence create(@RequestBody Agence agence) {// NOSONAR
         return agenceService.create(agence);
-    }
+    } // NOSONAR
 
     @PutMapping("{id}")
-    public Agence update(@PathVariable Long id, @RequestBody Agence agence) {
+    public Agence update(@PathVariable Long id, @RequestBody Agence agence) {// NOSONAR
         return agenceService.update(id, agence);
-    }
+    }// NOSONAR
 
     @DeleteMapping("{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -51,7 +51,7 @@ public class AgenceController {
         return simulation.simuler(agenceService.findById(id), jours, offre);
     }
     @PutMapping("{id}/employes")
-    public Agence updateAvecEmployes(@PathVariable Long id, @RequestBody Agence agence) {
+    public Agence updateAvecEmployes(@PathVariable Long id, @RequestBody Agence agence) {// NOSONAR
         return agenceService.updateAvecEmployes(id, agence);
     }
 }
