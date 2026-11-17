@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.*;
@@ -33,7 +34,7 @@ public class Vehicule {
     private Integer kilometrage;
 
     @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal prixParJour;
+    private BigDecimal TarifJournalier;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
@@ -42,6 +43,8 @@ public class Vehicule {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private CategorieVehicule categorie;
+
+    @JsonBackReference
     @ManyToOne
     private Agence agence;
 

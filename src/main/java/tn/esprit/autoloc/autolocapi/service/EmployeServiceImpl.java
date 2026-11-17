@@ -2,6 +2,7 @@ package tn.esprit.autoloc.autolocapi.service;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.autolocapi.Utils;
 import tn.esprit.autoloc.autolocapi.domain.Employe;
 import tn.esprit.autoloc.autolocapi.repository.IEmployeRepository;
 
@@ -14,7 +15,9 @@ public class EmployeServiceImpl extends GenericServiceImpl<Employe, Long> implem
 
     @Override
     public boolean check(Employe e, boolean isNew) {
-        return e != null; // add your mandatory fields, e.g. && Utils.isNotEmpty(e.getNom())
+        return e != null
+                && Utils.isNotEmpty(e.getNom())
+                && Utils.isNotEmpty(e.getPrenom());
     }
 
     @Override

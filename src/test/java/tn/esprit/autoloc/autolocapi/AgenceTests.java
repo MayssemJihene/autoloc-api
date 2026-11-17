@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.autolocapi;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
@@ -9,7 +8,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import tn.esprit.autoloc.autolocapi.domain.Agence;
 import tn.esprit.autoloc.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autoloc.autolocapi.domain.StatutVehicule;
@@ -24,7 +22,6 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
-@RunWith(SpringJUnit4ClassRunner.class)
 @SpringBootTest
 public class AgenceTests {
 
@@ -46,7 +43,7 @@ public class AgenceTests {
                 .modele("DMax")
                 .statut(StatutVehicule.MAINTENANCE)
                 .categorie(CategorieVehicule.SUV)
-                .prixParJour(new BigDecimal("100"))
+                .TarifJournalier(new BigDecimal("100"))
                 .build();
 
         Vehicule v2 = Vehicule.builder()
@@ -55,7 +52,7 @@ public class AgenceTests {
                 .modele("Yaris")
                 .statut(StatutVehicule.DISPONIBLE)
                 .categorie(CategorieVehicule.UTILITAIRE)
-                .prixParJour(new BigDecimal("80"))
+                .TarifJournalier(new BigDecimal("80"))
                 .build();
 
         Agence agence = Agence.builder()
