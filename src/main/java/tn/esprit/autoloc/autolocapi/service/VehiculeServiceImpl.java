@@ -52,7 +52,6 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
         target.setTarifJournalier(source.getTarifJournalier());
         target.setStatut(source.getStatut());
         target.setCategorie(source.getCategorie());
-        target.setAgence(source.getAgence());
     }
 
     public double calculTarif(Vehicule vehicule, int jours, VehiculeOffre offre) {

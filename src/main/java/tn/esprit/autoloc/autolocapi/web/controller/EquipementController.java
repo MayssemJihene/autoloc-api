@@ -1,10 +1,12 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.autolocapi.domain.Equipement;
 import tn.esprit.autoloc.autolocapi.service.IEquipementService;
+import tn.esprit.autoloc.autolocapi.web.dto.EquipementDTO;
+import tn.esprit.autoloc.autolocapi.web.mapper.EquipementMapper;
 
 import java.util.List;
 
@@ -14,21 +16,22 @@ import java.util.List;
 public class EquipementController {
 
     private final IEquipementService equipementService;
+    private final EquipementMapper equipementMapper;
 
     @GetMapping
-    public List<Equipement> findAll() {
-        return equipementService.findAll();
+    public List<EquipementDTO> findAll() {
+        return equipementMapper.toDtoList(equipementService.findAll());
     }
 
     @GetMapping("{id}")
-    public Equipement findById(@PathVariable Long id) {
-        return equipementService.findById(id);
+    public EquipementDTO findById(@PathVariable Long id) {
+        return equipementMapper.toDto(equipementService.findById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {// NOSONAR
-        return equipementService.create(equipement);
+    public EquipementDTO create(@Valid @RequestBody EquipementDTO equipement) {
+        return equipementMapper.toDto(equipementService.create(equipementMapper.toEntity(equipement)));
     }
 
     @DeleteMapping("{id}")
